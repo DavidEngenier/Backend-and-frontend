@@ -1,36 +1,179 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dashboard Frontend
 
-## Getting Started
+Frontend desarrollado con Next.js para la administración y gestión de la plataforma. Incluye autenticación, panel administrativo, visualización de datos y comunicación con la API backend.
 
-First, run the development server:
+## 🚀 Tecnologías Utilizadas
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Axios
+- React Hook Form
+- Zod
+- JWT Authentication
+- Lucide React
+- Shadcn/UI (opcional)
+
+## 📋 Requisitos Previos
+
+Antes de comenzar, asegúrate de tener instalado:
+
+- Node.js v18+
+- npm o yarn
+- Git
+
+## ⚙️ Instalación
+
+Clona el repositorio:
+
+```bash
+git clone https://github.com/usuario/dashboard-frontend.git
+```
+
+Ingresa al proyecto:
+
+```bash
+cd dashboard-frontend
+```
+
+Instala las dependencias:
+
+```bash
+npm install
+```
+
+## 🔐 Variables de Entorno
+
+Crea un archivo `.env.local` en la raíz del proyecto:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3000
+```
+
+Si el backend está desplegado:
+
+```env
+NEXT_PUBLIC_API_URL=https://api.tudominio.com
+```
+
+## ▶️ Ejecutar el Proyecto
+
+Modo desarrollo:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir en el navegador:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏗️ Build de Producción
 
-## Learn More
+Generar build:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Iniciar servidor:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start
+```
 
-## Deploy on Vercel
+## 📂 Estructura del Proyecto
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/
+├── app/
+│   ├── dashboard/
+│   ├── login/
+│   └── layout.tsx
+│
+├── components/
+│   ├── ui/
+│   ├── forms/
+│   └── dashboard/
+│
+├── services/
+│
+├── hooks/
+│
+├── lib/
+│
+├── types/
+│
+└── middleware.ts
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔑 Autenticación
+
+La aplicación utiliza JWT para proteger rutas privadas.
+
+Características:
+
+- Inicio de sesión
+- Persistencia de sesión
+- Protección de rutas
+- Cierre de sesión
+- Control de acceso por roles
+
+## 📊 Funcionalidades
+
+- Dashboard administrativo
+- Gestión de usuarios
+- Gestión de clientes
+- Estadísticas en tiempo real
+- Formularios validados
+- Consumo de API REST
+- Diseño responsive
+- Manejo de estados de carga y errores
+
+## 🌐 Comunicación con la API
+
+La aplicación consume los servicios del backend mediante:
+
+```typescript
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
+});
+```
+
+## 🎨 Diseño
+
+La interfaz está optimizada para:
+
+- Escritorio
+- Tablet
+- Dispositivos móviles
+
+## 🧪 Verificación de Código
+
+Ejecutar lint:
+
+```bash
+npm run lint
+```
+
+## 📦 Despliegue
+
+Puede desplegarse fácilmente en:
+
+- Vercel
+- VPS con Docker
+- AWS
+- DigitalOcean
+
+## 👨‍💻 Autor
+
+Desarrollado por David Campos.
+
+## 📄 Licencia
+
+Este proyecto está bajo la licencia MIT.
