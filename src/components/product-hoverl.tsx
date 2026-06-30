@@ -19,11 +19,13 @@ export  function ProductCards({product}: any) {
 
   return (
     <div >
-        <Card key={product.id} className="w-full" >
+        <Card key={product.id} className="" >
           <CardTitle className="mx-auto text-2xl">
             <p> {product.name}</p>
           </CardTitle>
-          <img src={product.image} className="w-70 h-60 " />
+          <div className="flex justify-center w-full">
+  <img src={product.image} className="w-70 h-60 object-cover" />
+</div>
           <CardDescription className="mx-8 flex justify-between">
             <Button className="mt-5" variant="secondary" onClick={()=> 
           router.push(`/products/${product.id}`)
@@ -35,6 +37,7 @@ export  function ProductCards({product}: any) {
           
           <CardFooter>
             <p className="text-2xl font-bold mx-auto">${product.price.toFixed(2)}</p>
+            
           </CardFooter>
         </Card>
       

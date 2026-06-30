@@ -19,7 +19,8 @@ interface Props {   params: {
      
 
     return(
-        <div className=" justify-center items-center h-screen">
+        <div className="h-screen flex items-center justify-center gap-3">
+            <div className="">
             <Card>
                 <CardHeader>
                     <CardTitle className="flex justify-between"> {product.name}
@@ -29,14 +30,16 @@ interface Props {   params: {
                     </CardTitle>
 
                 </CardHeader>
-                <CardContent>
+                <CardContent >
                     <p>{product.descripcion}</p>
                     <p>${product.price}</p>
                     <img src={product.image} alt="" />
+                    <p>{product.categorie}</p>
                 </CardContent>
             </Card>
+            </div>
             
-          <div className="grid-cols-4 gap-3 mt-8">
+          <div className=" ">
             <ProducTForm product={product}/>
             </div>
 

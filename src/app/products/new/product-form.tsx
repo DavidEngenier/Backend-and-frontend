@@ -3,9 +3,26 @@
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import{useForm} from "react-hook-form";
+import{Controller ,useForm} from "react-hook-form";
 import { createProduct, updateProduct } from "../products.api";
 import { useRouter } from "next/navigation";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+
+
+const frameworks = [
+  "VIDEO",
+  "LAPTOPS",
+  "AUDIO",
+  "CARGADORES",
+  "OTROS",
+] as const
 
 export function ProducTForm({product}: any) {
     const {register, handleSubmit} = useForm({
@@ -14,6 +31,7 @@ export function ProducTForm({product}: any) {
             descripcion: product?.descripcion,
             price: product?.price,
             image: product?.image,
+            categorie: product?.categorie
         }
     });
     const router = useRouter();
@@ -51,12 +69,27 @@ export function ProducTForm({product}: any) {
             <Input {...register("descripcion")} />
            
            <Label > Product Price</Label>
-            <Input  {...register("price")}  />
+            <Input  {...register("price")}  />           
            
-           <Label >Image</Label>
+             <Label >Image</Label>
             <Input  
             {...register("image")} />
-           
+            
+            <Label>Categoria</Label>
+            <Combobox items={frameworks}>
+      <ComboboxInput placeholder="Selecciona una categoria" {...register("categorie")}/>
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxList>
+          {(item) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+
            <Button className="mt-5">
             {product ? "Update Product" : "Create Product"}
            </Button>
