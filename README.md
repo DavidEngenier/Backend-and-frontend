@@ -1,155 +1,36 @@
-# Dashboard Backend API
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-Backend desarrollado con NestJS para la gestión y administración de la plataforma. Proporciona autenticación, gestión de usuarios, control de acceso y operaciones necesarias para el dashboard administrativo.
+## Getting Started
 
-## 🚀 Tecnologías Utilizadas
-
-- NestJS
-- TypeScript
-- Prisma ORM
-- PostgreSQL
-- JWT Authentication
-- Bcrypt
-- Class Validator
-- Swagger (opcional)
-
-## 📋 Requisitos Previos
-
-Antes de comenzar, asegúrate de tener instalado:
-
-- Node.js v18+
-- npm o yarn
-- PostgreSQL
-- Git
-
-## ⚙️ Instalación
-
-Clona el repositorio:
+First, run the development server:
 
 ```bash
-git clone https://github.com/usuario/repositorio.git
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-Ingresa al proyecto:
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-```bash
-cd dashboard-backend
-```
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-Instala las dependencias:
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-```bash
-npm install
-```
+## Learn More
 
-## 🔐 Variables de Entorno
+To learn more about Next.js, take a look at the following resources:
 
-Crea un archivo `.env` en la raíz del proyecto:
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-```env
-DATABASE_URL="postgresql://usuario:password@localhost:5432/database"
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-JWT_SECRET="tu_clave_secreta"
+## Deploy on Vercel
 
-PORT=3000
-```
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-## 🗄️ Base de Datos
-
-Ejecuta las migraciones:
-
-```bash
-npx prisma migrate dev
-```
-
-Genera el cliente de Prisma:
-
-```bash
-npx prisma generate
-```
-
-## ▶️ Ejecutar el Proyecto
-
-Modo desarrollo:
-
-```bash
-npm run start:dev
-```
-
-Modo producción:
-
-```bash
-npm run build
-npm run start:prod
-```
-
-La API estará disponible en:
-
-```text
-http://localhost:3000
-```
-
-## 📚 Estructura del Proyecto
-
-```text
-src/
-├── auth/
-├── users/
-├── dashboard/
-├── prisma/
-├── common/
-├── config/
-├── app.module.ts
-└── main.ts
-```
-
-## 🔑 Autenticación
-
-La API utiliza autenticación basada en JWT.
-
-Para acceder a rutas protegidas:
-
-```http
-Authorization: Bearer <token>
-```
-
-## 📌 Principales Funcionalidades
-
-- Registro de usuarios
-- Inicio de sesión
-- Autenticación JWT
-- Gestión de usuarios
-- Roles y permisos
-- Dashboard administrativo
-- CRUD de recursos
-- Validación de datos
-
-## 🧪 Pruebas
-
-Ejecutar pruebas unitarias:
-
-```bash
-npm run test
-```
-
-Ejecutar pruebas e2e:
-
-```bash
-npm run test:e2e
-```
-
-## 📖 Documentación API
-
-Si Swagger está configurado:
-
-```text
-http://localhost:3000/api
-```
-
-## 👨‍💻 Autor
-
-Desarrollado por David Campos.
-
-## 📄 Licencia
-
-Este proyecto está bajo la licencia MIT.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
